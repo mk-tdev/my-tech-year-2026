@@ -1,0 +1,93 @@
+[
+  {
+    "title": "Village of Shadows",
+    "demo": "https://village-of-shadows.vercel.app/",
+    "type": "Multi-agent game",
+    "art": "moon",
+    "problem": "What happens when each player knows a different secret?",
+    "impact": "Play a social deduction game and inspect the decisions that shaped each turn.",
+    "architecture": "A LangGraph workflow coordinates turns. FastAPI exposes game state and MCP tools validate actions.",
+    "agents": "Agents reason from private roles and public conversation before voting or investigating.",
+    "technology": [
+      "LangGraph",
+      "FastAPI",
+      "MCP"
+    ]
+  },
+  {
+    "title": "BatchLens",
+    "type": "Factory investigation",
+    "art": "cube",
+    "problem": "A leaking cap and a missing batch reference leave a factory operator with conflicting evidence.",
+    "impact": "An operator can compare causes, authorize inspections and hand off a plan with supporting evidence.",
+    "architecture": "A Cloud Run application combines a Gemini investigator with deterministic batch tracing.",
+    "agents": "Pip extracts identifiers, cites source material and asks for approval before inspections.",
+    "technology": [
+      "Gemini",
+      "Cloud Run"
+    ]
+  },
+  {
+    "title": "Why That Goal?",
+    "type": "Football analysis",
+    "art": "ball",
+    "problem": "A highlight shows the finish. Which pass actually opened up the defence?",
+    "impact": "Explore a synthetic match and select an explanation to see the play behind it.",
+    "architecture": "TypeScript passes structured match data between three Foundry agents.",
+    "agents": "An analyst and storyteller prepare the recap. A reviewer can send it back or block unsupported claims.",
+    "technology": [
+      "TypeScript",
+      "Microsoft Foundry"
+    ]
+  },
+  {
+    "title": "CrisisCraft",
+    "type": "Crisis simulation",
+    "art": "wave",
+    "problem": "A flooded town needs supplies. The crew knows the routes, the stock and the road conditions, but no one knows all three.",
+    "impact": "Rewind a decision and compare how two dispatch plans play out.",
+    "architecture": "A React and Three.js town renders the simulation. Rules check each plan before dispatch.",
+    "agents": "Three model-driven crew members share observations and propose a response.",
+    "technology": [
+      "Three.js",
+      "React",
+      "Meta models"
+    ]
+  },
+  {
+    "title": "Heatline",
+    "type": "Shift planning prototype",
+    "art": "sun",
+    "problem": "How can a supervisor explore the impact of changing heat on an outdoor shift?",
+    "impact": "Compare plans and rehearse decisions on a simulated worksite.",
+    "architecture": "A React planner and 3D site view share projected shift conditions.",
+    "agents": "Noor turns changes in projections into a short supervisor briefing.",
+    "technology": [
+      "Three.js",
+      "React",
+      "TypeScript"
+    ]
+  },
+  {
+    "title": "Coding Task Factory",
+    "type": "Developer tooling",
+    "art": "code",
+    "problem": "Can a proposed coding task reliably distinguish a correct solution from a flawed one?",
+    "impact": "Review generated tasks alongside tests and evidence from controlled faulty implementations.",
+    "architecture": "The pipeline prepares contracts, reference changes and tests against a fixed checkout of Click.",
+    "agents": "Generated tasks go through automated acceptance checks before export.",
+    "technology": [
+      "Python",
+      "Harbor"
+    ]
+  },
+  {
+    "title": "A71 Flight Lab",
+    "type": "Browser simulation",
+    "art": "flight",
+    "problem": "Could a roadster take off from a ramp and still feel like the same vehicle in the air?",
+    "impact": "I built a browser simulation that let a driver accelerate up a ramp, take flight and land.",
+    "architecture": "Three.js draws the vehicle and city in WebGL. Web Audio handles sound. Later work extended the scene into Singapore’s Marina Bay.",
+    "technology": ["Three.js", "WebGL", "Web Audio", "ChatGPT Sites"]
+  }
+]

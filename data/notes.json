@@ -1,0 +1,23 @@
+[
+  {
+    "status": "Bug fixed",
+    "title": "A lost turn",
+    "project": "Village of Shadows",
+    "detail": "Replaying a turn could drop the player’s action. The fix preserves the action and recovers abandoned checkpoints.",
+    "source": "GitHub · commit history"
+  },
+  {
+    "status": "Approach retired",
+    "title": "The Unreal forest",
+    "project": "Village of Shadows",
+    "detail": "An Unreal forest joined the experiment in September. In November I removed the client and its dedicated API.",
+    "source": "GitHub · commit history"
+  },
+  {
+    "status": "Design revised",
+    "title": "A shorter briefing",
+    "project": "Heatline",
+    "detail": "Long AI briefings used to get rejected. I changed the planner to keep Noor’s top three priorities.",
+    "source": "GitHub · commit history"
+  }
+]

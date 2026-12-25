@@ -1,0 +1,41 @@
+{
+  "name": "Muthukumar",
+  "title": "My tech year with AI",
+  "role": "Senior AI Engineer",
+  "chapters": [
+    [
+      "year",
+      "My year in numbers"
+    ],
+    [
+      "shipping",
+      "The shipping engine"
+    ],
+    [
+      "ai",
+      "Building with AI"
+    ],
+    [
+      "frontier",
+      "The competitive frontier"
+    ],
+    [
+      "workshop",
+      "The workshop"
+    ],
+    [
+      "learning",
+      "Learning & evolution"
+    ],
+    [
+      "agentara",
+      "The Agentara"
+    ]
+  ],
+  "tools": [
+    "ChatGPT",
+    "Codex",
+    "Claude"
+  ],
+  "closing": "2026 was the year I built with AI. The next chapter is about building systems where AI builds together."
+}

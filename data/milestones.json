@@ -1,0 +1,37 @@
+[
+  {
+    "date": "Jan",
+    "title": "Agent orchestration",
+    "project": "LangGraph Viz",
+    "detail": "A browser view of graph execution made it possible to inspect state and follow an agent’s decisions.",
+    "source": "GitHub · repository history"
+  },
+  {
+    "date": "Apr",
+    "title": "Browser tools",
+    "project": "RemoteScope",
+    "detail": "An MCP server connected coding agents to a running browser so they could inspect a page and diagnose errors.",
+    "source": "GitHub · repository history"
+  },
+  {
+    "date": "Jul",
+    "title": "Private context",
+    "project": "Village of Shadows",
+    "detail": "A social deduction game put agents with competing goals at the same table.",
+    "source": "GitHub · repository history"
+  },
+  {
+    "date": "Oct",
+    "title": "Human oversight",
+    "project": "BatchLens",
+    "detail": "A factory simulation gave the investigator tools and kept inspection approval with the operator.",
+    "source": "GitHub · repository history"
+  },
+  {
+    "date": "Nov",
+    "title": "Evaluation",
+    "project": "Coding Task Factory",
+    "detail": "I tested generated coding tasks against deliberately flawed solutions to see what the tests missed.",
+    "source": "GitHub · repository history"
+  }
+]

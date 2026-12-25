@@ -1,0 +1,305 @@
+{
+  "periods": {
+    "peakCommitDay": [
+      "2026-08-23",
+      "2026-08-23"
+    ],
+    "review": [
+      "2026-01-01",
+      "2026-11-30"
+    ],
+    "september": [
+      "2026-09-01",
+      "2026-09-30"
+    ],
+    "year": [
+      "2026-01-01",
+      "2026-12-31"
+    ]
+  },
+  "sources": {
+    "wrapped": "Vercel Wrapped 2026",
+    "author": "Muthukumar’s hackathon report",
+    "design": "The Agentara design brief",
+    "github": "GitHub · repository creation search",
+    "git": "GitHub · distinct authored commits on default branches (UTC)",
+    "pr": "GitHub · authored pull requests",
+    "issues": "GitHub · authored issues",
+    "usage": "ChatGPT · profile usage summary"
+  },
+  "metrics": [
+    {
+      "id": "gitStreak",
+      "platform": "GitHub",
+      "value": 21,
+      "unit": "consecutive commit days",
+      "period": "review",
+      "sources": [
+        "git"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "gitPeak",
+      "platform": "GitHub",
+      "value": 57,
+      "unit": "commits",
+      "period": "peakCommitDay",
+      "sources": [
+        "git"
+      ],
+      "status": "verified",
+      "subsetOf": "commits"
+    },
+    {
+      "id": "deployments",
+      "platform": "Vercel",
+      "value": 752,
+      "unit": "deployments",
+      "period": "review",
+      "sources": [
+        "wrapped"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "ranking",
+      "platform": "Vercel",
+      "value": 5,
+      "unit": "top % of deployers",
+      "period": "review",
+      "sources": [
+        "wrapped"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "projects",
+      "platform": "Vercel",
+      "value": 24,
+      "unit": "projects created",
+      "period": "review",
+      "sources": [
+        "wrapped"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "peak",
+      "platform": "Vercel",
+      "value": 263,
+      "unit": "deployments",
+      "period": "september",
+      "sources": [
+        "wrapped"
+      ],
+      "status": "verified",
+      "subsetOf": "deployments"
+    },
+    {
+      "id": "streak",
+      "platform": "Vercel",
+      "value": 47,
+      "unit": "consecutive deployment days",
+      "period": "review",
+      "sources": [
+        "wrapped"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "active",
+      "platform": "Vercel",
+      "value": 99,
+      "unit": "deployment days",
+      "period": "review",
+      "sources": [
+        "wrapped"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "requests",
+      "platform": "Vercel",
+      "value": 210691,
+      "unit": "requests served",
+      "period": "review",
+      "sources": [
+        "wrapped"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "bandwidth",
+      "platform": "Vercel",
+      "value": 7.3,
+      "unit": "GB served",
+      "period": "review",
+      "sources": [
+        "wrapped"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "wins",
+      "platform": "Hackathons",
+      "value": 1,
+      "unit": "win",
+      "period": "year",
+      "sources": [
+        "author"
+      ],
+      "status": "self-reported"
+    },
+    {
+      "id": "finals",
+      "platform": "Hackathons",
+      "value": 1,
+      "unit": "finalist finish",
+      "period": "year",
+      "sources": [
+        "author"
+      ],
+      "status": "self-reported"
+    },
+    {
+      "id": "agents",
+      "platform": "The Agentara",
+      "value": 50,
+      "unit": "agents",
+      "period": "year",
+      "sources": [
+        "design"
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "commits",
+      "value": 769,
+      "unit": "commits",
+      "platform": "GitHub",
+      "period": "review",
+      "sources": [
+        "git"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "repositories",
+      "value": 54,
+      "unit": "repositories created",
+      "platform": "GitHub",
+      "period": "review",
+      "sources": [
+        "github"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "gitDays",
+      "value": 136,
+      "unit": "commit days",
+      "platform": "GitHub",
+      "period": "review",
+      "sources": [
+        "git"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "pulls",
+      "value": 2,
+      "unit": "pull requests opened",
+      "platform": "GitHub",
+      "period": "review",
+      "sources": [
+        "pr"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "issues",
+      "value": 1,
+      "unit": "issue opened",
+      "platform": "GitHub",
+      "period": "review",
+      "sources": [
+        "issues"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "contributions",
+      "value": 772,
+      "unit": "tracked contributions",
+      "platform": "GitHub",
+      "period": "review",
+      "sources": [
+        "git",
+        "pr",
+        "issues"
+      ],
+      "status": "verified"
+    },
+    {
+      "id": "tokens",
+      "value": 9.7,
+      "unit": "billion lifetime tokens",
+      "period": "lifetime",
+      "platform": "ChatGPT",
+      "sources": [
+        "usage"
+      ],
+      "status": "rounded",
+      "method": "Sum of rounded lifetime totals"
+    },
+    {
+      "id": "tokenPeak",
+      "value": 339.1,
+      "unit": "million peak tokens",
+      "period": "lifetime",
+      "platform": "ChatGPT",
+      "sources": [
+        "usage"
+      ],
+      "status": "verified",
+      "method": "Highest displayed peak"
+    },
+    {
+      "id": "task",
+      "value": 115,
+      "unit": "minutes on the longest task",
+      "period": "lifetime",
+      "platform": "ChatGPT",
+      "sources": [
+        "usage"
+      ],
+      "status": "verified",
+      "method": "Longest displayed task"
+    },
+    {
+      "id": "aiStreak",
+      "value": 49,
+      "unit": "days in the longest observed streak",
+      "period": "lifetime",
+      "platform": "ChatGPT",
+      "sources": [
+        "usage"
+      ],
+      "status": "verified",
+      "method": "Longest displayed streak"
+    },
+    {
+      "id": "recent",
+      "value": 5,
+      "unit": "days in the streak at capture",
+      "period": "snapshot",
+      "platform": "ChatGPT",
+      "sources": [
+        "usage"
+      ],
+      "status": "verified",
+      "method": "Highest current streak at capture"
+    }
+  ]
+}

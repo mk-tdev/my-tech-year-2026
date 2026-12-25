@@ -1,0 +1,6 @@
+[
+  {"topic":"New interfaces","tools":["ChatGPT Dot","Meta Muse","Claude Duet"],"detail":"I’m exploring how the same idea takes shape in different AI tools, from the first prompt to a working draft.","source":"Author report","status":"exploring"},
+  {"topic":"On-device AI","tools":["AI Edge Gallery"],"detail":"I’m experimenting with running a model directly on my phone using Google AI Edge Gallery.","source":"Author report","status":"exploring"},
+  {"topic":"Fine-tuning","tools":["Google Colab"],"detail":"I used Google Colab to fine-tune a model and work directly with its training process.","source":"Author report","status":"practiced"},
+  {"topic":"Building sites","tools":["ChatGPT Sites"],"detail":"I used ChatGPT Sites to turn a flying-car idea into an early version of Flight Lab, a browser simulation.","source":"Author report and public project README","status":"exploring","project":"A71 Flight Lab"}
+]

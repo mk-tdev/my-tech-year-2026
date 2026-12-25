@@ -1,0 +1,20 @@
+{
+  "devDependencies": {
+    "@fontsource-variable/inter-tight": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^20.19.43",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
+  },
+  "name": "my-tech-year-2026",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/check.mjs",
+    "preview": "vite preview",
+    "test": "playwright test"
+  },
+  "private": true
+}
