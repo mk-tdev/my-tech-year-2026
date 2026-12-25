@@ -99,13 +99,24 @@ dialog.token-dialog{
 }
 .token-controls input:focus-visible{outline-offset:-4px;border-radius:10px}
 .scale-labels{display:flex;justify-content:space-between;color:var(--mint)}
-.token-controls p{font-size:14px;margin:16px auto 0;color:#b6b5cb}
+.token-playback{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  border:1px solid #96ffe952;border-radius:24px;min-width:134px;
+  height:40px;margin-top:10px;font-size:14px;color:var(--mint);
+}
+.token-playback:hover{background:#96ffe913;color:white}
+.token-playback::before{
+  content:'';width:0;height:0;border:5px solid transparent;
+  border-left:8px solid currentColor;border-right:0;
+}
+.token-playback[data-playing=true]::before{
+  width:3px;height:10px;border:none;border-inline:3px solid currentColor;box-sizing:content-box;
+}
 @media(max-width:900px){
   .token-core{width:39%}
 }
 @media(max-width:700px),(max-width:900px) and (orientation:portrait){
   .token-core{width:42%;left:47%}
-  .token-controls p{font-size:13px}
   .token-readout small{font-size:max(9px,2cqi)}
   .token-readout span{font-size:max(10px,2.6cqi)}
   .token-space{margin-block:0;width:min(110vw,max(280px,calc(100dvh - 235px)))}

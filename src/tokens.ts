@@ -6,6 +6,8 @@ export const tokenLights=Math.round(value('tokens')*10)
 const total=formatted('tokens')+'B'
 const tau=Math.PI*2
 const step=tau/tokenLights
+const lightMs=80
+const cycleMs=(tokenLights-1)*lightMs+2400
 const origin=-Math.PI/2
 const positions=Array.from({length:tokenLights},(_,i)=>origin+i*step)
 const ring=positions.map((angle,i)=>{
@@ -72,18 +74,27 @@ export function tokenExplorer(motion:()=>boolean,ping:()=>void){
         <label for="token-amount">Each light represents <b>100 million tokens</b></label>
         <input type="range" min="1" max="${tokenLights}" value="${tokenLights}" id="token-amount" aria-label="Number of highlighted lights">
         <div class="scale-labels mono"><span>100M</span><span>≈${total} lifetime</span></div>
-        <p>Drag the slider or trace the ring to explore the total.</p>
+        <button type="button" class="token-playback" aria-controls="token-amount"></button>
       </div>
     </div>`
   document.body.append(dialog)
   const canvas=dialog.querySelector('canvas')!
   const ctx=canvas.getContext('2d')!
   const input=dialog.querySelector('input')!
+  const playback=dialog.querySelector<HTMLButtonElement>('.token-playback')!
   const readout=dialog.querySelector('.token-readout')!
   const arms:ReturnType<typeof buildArm>[]=[]
   const layer=document.createElement('canvas')
   const field=layer.getContext('2d')!
-  let selected=tokenLights,started=0,last=-Infinity,refresh=true
+  let selected=tokenLights,last=0,refresh=true
+  let playing=false,elapsed=0,painted=0
+  function setPlaying(active:boolean){
+    playing=active
+    playback.textContent=active?'Pause loop':'Play loop'
+    playback.dataset.playing=String(active)
+    last=performance.now()
+    refresh=true
+  }
   function select(count:number){
     selected=count
     input.value=String(count)
@@ -98,53 +109,80 @@ export function tokenExplorer(motion:()=>boolean,ping:()=>void){
   }
   trigger.onclick=()=>{
     if(!arms.length)positions.forEach((_,i)=>arms.push(buildArm(i)))
-    select(tokenLights)
-    started=performance.now()
+    elapsed=0
+    setPlaying(motion())
+    select(playing?1:tokenLights)
     dialog.showModal()
     ping()
   }
   dialog.querySelector('button')!.onclick=()=>dialog.close()
   dialog.onclose=()=>{trigger.focus({preventScroll:true})}
-  input.oninput=()=>select(input.valueAsNumber)
+  playback.onclick=()=>{
+    if(!playing&&selected===tokenLights){
+      elapsed=0
+      select(1)
+    }
+    setPlaying(!playing)
+  }
+  function manualSelect(count:number){
+    if(playing)setPlaying(false)
+    elapsed=(count-1)*lightMs
+    select(count)
+  }
+  input.onpointerdown=()=>{if(playing)setPlaying(false)}
+  input.oninput=()=>manualSelect(input.valueAsNumber)
   input.onchange=ping
   function trace(event:PointerEvent){
     const box=canvas.getBoundingClientRect()
     const x=event.clientX-box.left-box.width/2,y=event.clientY-box.top-box.height/2
     if(Math.hypot(x,y)<Math.min(box.width,box.height)*.12)return
     const angle=(Math.atan2(y,x)-origin+tau)%tau
-    select(Math.min(tokenLights,1+Math.round(angle/step)))
+    manualSelect(Math.min(tokenLights,1+Math.round(angle/step)))
   }
   canvas.onpointerdown=event=>{canvas.setPointerCapture(event.pointerId);trace(event)}
   canvas.onpointermove=event=>{if(canvas.hasPointerCapture(event.pointerId))trace(event)}
   canvas.onpointerup=ping
 
-  // Cache the detailed spiral between selections. Only the moving highlights
-  // and inner lights need to be drawn on animation frames.
+  // Paint the dim spiral once per cycle, then add only newly lit arms.
   function paintLayer(){
-    layer.width=canvas.width;layer.height=canvas.height
-    const scale=canvas.width/740
-    field.setTransform(scale,0,0,scale,canvas.width/2,canvas.height/2)
-    field.globalCompositeOperation='lighter'
-    const glow=field.createRadialGradient(0,0,116,0,0,366)
-    glow.addColorStop(0,'#55ffe200')
-    glow.addColorStop(.105,'#55ffe234')
-    glow.addColorStop(.44,'#6755ff29')
-    glow.addColorStop(1,'#572ffe00')
-    field.fillStyle=glow
-    field.fillRect(-370,-370,740,740)
-    arms.forEach(({path,dust},i)=>{
-      const active=i<selected
+    if(!painted||selected<painted||layer.width!==canvas.width){
+      painted=0
+      layer.width=canvas.width;layer.height=canvas.height
+      const scale=canvas.width/740
+      field.setTransform(scale,0,0,scale,canvas.width/2,canvas.height/2)
+      field.globalCompositeOperation='lighter'
+      const glow=field.createRadialGradient(0,0,116,0,0,366)
+      glow.addColorStop(0,'#55ffe200')
+      glow.addColorStop(.105,'#55ffe234')
+      glow.addColorStop(.44,'#6755ff29')
+      glow.addColorStop(1,'#572ffe00')
+      field.fillStyle=glow
+      field.fillRect(-370,-370,740,740)
+      field.strokeStyle='#6c669e15'
+      field.fillStyle='#8e8bce14'
+      for(const {path,dust} of arms){
+        field.stroke(path)
+        field.fill(dust)
+      }
+    }
+    for(let i=painted;i<selected;i++){
+      const {path,dust}=arms[i]
       const mint=i%4===0
-      field.strokeStyle=active?mint?'#78fff8af':'#9585ff97':'#6c669e15'
+      field.strokeStyle=mint?'#78fff8af':'#9585ff97'
       field.lineWidth=mint?1:.75
       field.stroke(path)
-      field.fillStyle=active?mint?'#9affeaac':'#ac91ffa0':'#8e8bce14'
+      field.fillStyle=mint?'#9affeaac':'#ac91ffa0'
       field.fill(dust)
-    })
+    }
+    painted=selected
   }
   function draw(now:number,dirty:boolean){
-    const moving=motion()
-    if(!refresh&&!dirty&&(!moving||now-last<30))return
+    if(!refresh&&!dirty&&(!playing||now-last<30))return
+    if(playing){
+      elapsed+=Math.max(0,now-last)
+      const count=Math.min(tokenLights,1+Math.floor((elapsed%cycleMs)/lightMs))
+      if(count!==selected)select(count)
+    }
     last=now
     const size=Math.round(canvas.clientWidth*Math.min(2,devicePixelRatio))
     if(!size)return
@@ -153,21 +191,16 @@ export function tokenExplorer(motion:()=>boolean,ping:()=>void){
       refresh=true
     }
     if(refresh){paintLayer();refresh=false}
-    const t=moving?Math.max(0,(now-started)*.001):0
-    const appear=moving?1-Math.pow(1-Math.min(1,t*1.4),4):1
+    const t=elapsed*.001
     ctx.resetTransform()
     ctx.clearRect(0,0,size,size)
     const scale=size/740
     ctx.setTransform(scale,0,0,scale,size/2,size/2)
-    ctx.save()
-    ctx.scale(.6+.4*appear,.6+.4*appear)
-    ctx.rotate((appear-1)*.75)
     ctx.drawImage(layer,-370,-370,740,740)
-    ctx.restore()
     ctx.globalCompositeOperation='lighter'
     arms.forEach(({point,speed,offset},i)=>{
       const active=i<selected
-      if(active&&appear>.98){
+      if(active){
         const f=(offset+t*speed)%1
         const [x,y]=point(f)
         ctx.fillStyle=i%4?'#cbc1ff':'#7ffffb'
@@ -175,7 +208,7 @@ export function tokenExplorer(motion:()=>boolean,ping:()=>void){
         ctx.fillRect(x,y,2.2,2.2)
       }
       const [x,y]=point(0)
-      const lit=active&&i<Math.ceil(tokenLights*appear)
+      const lit=active
       ctx.globalAlpha=1
       ctx.beginPath()
       ctx.arc(x,y,lit?3.2:2.2,0,tau)

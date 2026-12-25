@@ -15,7 +15,7 @@ Drag the opening sculpture or use its arrow keys. Home restores its orientation.
 
 ## Build and verify
 
-The opening sculpture has a separate mint ring for lifetime ChatGPT tokens. Select its center to open a full-screen scale explorer. Each light stands for 100 million tokens. Trace the ring or use the slider and arrow keys to highlight part of the rounded total. Escape closes the view. No dates are inferred from the animation.
+The opening sculpture has a separate mint ring for lifetime ChatGPT tokens. Select its center to open a full-screen loop. Each light stands for 100 million tokens. The loop holds at the rounded total for 2.4 seconds before starting again. Tracing the ring or adjusting the slider pauses playback. Use Play loop to resume. With reduced motion enabled, the explorer opens at the full total and waits for Play. Escape closes the view. The animation illustrates scale and does not represent dates.
 
 ```sh
 npm run build
