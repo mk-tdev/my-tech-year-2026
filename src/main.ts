@@ -102,7 +102,7 @@ ${section(6,`
     <h3>${n('agents')} live AI agents.<br>One ambitious experiment.</h3>
     <p>I’m building a shared environment where agents can exchange signals and coordinate their work.</p>
     <small class="mono preview">In development · Concept preview</small>
-    <p class="caption">Simulated activity. Select a node to send a signal through the network.</p>
+    <p class="caption"><span id="relay-status"></span> Select a node to send your own signal.</p>
     <button id="pulse" class="menu">Send signal ${arrow}</button>
   </div><canvas id="network" tabindex="0" aria-label="Simulated agent network. Use left and right to select, Enter to send."></canvas></div>
   <blockquote>“${story.closing}”</blockquote>
@@ -185,6 +185,7 @@ $('#sound').onclick=()=>{
 let motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
 const toggleMotion=()=>{
   document.documentElement.classList.toggle('still',!motion)
+  $('#relay-status').textContent=motion?'Agents take turns sending simulated signals automatically.':'Simulated signals are paused.'
   const btn=document.getElementById('motion')
   if(btn)btn.textContent=motion?'Pause motion':'Resume motion'
 }
@@ -273,7 +274,7 @@ function draw(now:number){
     else shipping($('#points'),value('deployments'),peak?value('peak'):0,ms)
   }
   if(visible(2))orbit($('#orbit'),toolsInView,ms)
-  if(visible(6))agents.draw(ms,motion)
+  if(visible(6))agents.draw(delta,motion)
   requestAnimationFrame(draw)
 }
 requestAnimationFrame(draw)

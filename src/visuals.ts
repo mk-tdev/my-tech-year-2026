@@ -128,15 +128,19 @@ export function network(canvas:HTMLCanvasElement,count:number,ping:()=>void){
       links.push([i,j]);graph[i].add(j);graph[j].add(i)
     }
   })
-  let selected=-1,launched=-9999,time=0,dist:number[]=[]
-  function send(i:number){
-    selected=i;launched=time;ping()
+  const hopMs=440
+  let selected=-1,launched=0,time=0,nextSignal=0,dist:number[]=[]
+  function send(i:number,automatic=false){
+    selected=i;launched=time
+    if(!automatic)ping()
     dist=nodes.map(()=>Infinity);dist[i]=0
     const queue=[i]
     for(const a of queue)for(const b of graph[a]){
       if(dist[b]!==Infinity)continue
       dist[b]=dist[a]+1;queue.push(b)
     }
+    // Let the wave reach the last recipient before starting another.
+    nextSignal=time+(Math.max(...dist)+1)*hopMs
     canvas.setAttribute('aria-label','Simulated signal from agent '+(selected+1)+'. Use arrows to select, Enter to send.')
   }
   const project=(t:number)=>nodes.map(p=>{
@@ -156,29 +160,38 @@ export function network(canvas:HTMLCanvasElement,count:number,ping:()=>void){
     e.preventDefault()
     send(e.key==='ArrowLeft'?(max(0,selected)+count-1)%count:e.key==='ArrowRight'?(selected+1)%count:max(0,selected))
   }
-  function draw(ms:number,motion:boolean){
-    time=ms
-    const ctx=stage(canvas),points=project(ms)
+  function draw(delta:number,motion:boolean){
+    const rect=canvas.getBoundingClientRect()
+    if(rect.top>=innerHeight||rect.bottom<=0)return
+    time+=delta
+    // A stride of 17 moves across the sphere and visits all 50 senders.
+    if(delta>0&&time>=nextSignal)send(selected<0?0:(selected+17)%count,true)
+    const ctx=stage(canvas),points=project(time)
     ctx.globalCompositeOperation='lighter'
     glow(ctx,0,0,295,'#5525b936')
-    const wave=(ms-launched)/440
+    const wave=(time-launched)/hopMs
     for(const [i,j] of links){
       const a=points[i],b=points[j],d=min(dist[i],dist[j])
       const active=motion?wave>=d&&wave<d+1:selected===i||selected===j
       line(ctx,a.x,a.y,b.x,b.y,active?'#7dfcff':'rgba(161,129,255,'+(.29+.1*(a.z+b.z))+')')
       if(active||i%4===0){
-        let f=active?wave-d:((i+j)*.32+ms*.0005)%1
+        let f=active?wave-d:((i+j)*.32+time*.0005)%1
         if(!motion&&active)f=.5
         if(dist[i]>dist[j])f=1-f
         dot(ctx,a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f,active?3:1.5,'#dcdcff')
       }
     }
     points.forEach((p,i)=>{
-      const r=5+p.z*2+sin(i+ms*.002),lit=i===selected||motion&&Math.abs(wave-dist[i])<.6
+      const r=5+p.z*2+sin(i+time*.002),lit=i===selected||motion&&Math.abs(wave-dist[i])<.6
       glow(ctx,p.x,p.y,r*6,lit?'#3cfafa':'#8042ff99')
       dot(ctx,p.x,p.y,r,lit?'#76fffe':'#9572ff')
       dot(ctx,p.x,p.y,r*.5,'white')
       if(i===selected){
+        if(motion&&wave<1){
+          ctx.globalAlpha=1-wave
+          ctx.beginPath();ctx.arc(p.x,p.y,16+wave*48,0,tau);ctx.strokeStyle='#7dfcff';ctx.stroke()
+          ctx.globalAlpha=1
+        }
         ctx.beginPath();ctx.arc(p.x,p.y,16,0,tau);ctx.strokeStyle='#acfcff';ctx.stroke()
         ctx.fillStyle='white';ctx.font='14px Plex';ctx.fillText('AGENT '+String(i+1).padStart(2,'0'),p.x,p.y-30)
       }

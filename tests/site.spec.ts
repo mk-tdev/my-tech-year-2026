@@ -103,6 +103,7 @@ for(const [width,height] of [[320,640],[390,844],[430,810],[768,1024],[1280,800]
     await page.locator('.path summary').last().click()
     await page.locator('[data-path]').last().click()
     await expect(page.locator('.community')).toContainText('AWS Summit Singapore')
+    await expect(page.locator('#relay-status')).toContainText('paused')
     await page.locator('#pulse').click()
     await expect(page.locator('#network')).toHaveAttribute('aria-label',/agent 1\./)
     await page.locator('#network').press('ArrowRight')
@@ -124,6 +125,22 @@ for(const [width,height] of [[320,640],[390,844],[430,810],[768,1024],[1280,800]
     }).map(el=>el.textContent))
     expect(overflow).toEqual([])
     expect(errors).toEqual([])
+  })
+}
+for(const width of [390,1280]){
+  test('Agentara relays signals automatically at '+width+'px',async({page},info)=>{
+    await page.emulateMedia({reducedMotion:'no-preference'})
+    await page.setViewportSize({width,height:844})
+    await page.goto('./#agentara')
+    const network=page.locator('#network')
+    await network.scrollIntoViewIfNeeded()
+    await expect(network).toHaveAttribute('aria-label',/agent 1\./)
+    await expect(network).toHaveAttribute('aria-label',/agent 18\./,{timeout:12000})
+    await page.waitForTimeout(950)
+    await page.screenshot({path:info.outputPath('agentara.png')})
+    await network.press('ArrowRight')
+    await expect(network).toHaveAttribute('aria-label',/agent 19\./)
+    await expect(network).toHaveAttribute('aria-label',/agent 36\./,{timeout:12000})
   })
 }
 test('animation, sound controls and motion preference',async({page})=>{

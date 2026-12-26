@@ -11,7 +11,9 @@ npm ci
 npm run dev
 ```
 
-Drag the opening sculpture or use its arrow keys. Home restores its orientation. Select Chapters for navigation and motion controls. The browser's reduced-motion preference applies automatically. Sound is opt-in and uses short synthesized cues. The Agentara is a concept simulation. Select a node or use the arrow keys and Enter to propagate a signal.
+Drag the opening sculpture or use its arrow keys. Home restores its orientation. Select Chapters for navigation and motion controls. The browser's reduced-motion preference applies automatically. Sound is opt-in and uses short synthesized cues.
+
+The Agentara is a concept simulation. While the network is in view, the 50 agents take turns sending signals in a continuous loop. Select a node or use the arrow keys and Enter to send a signal of your own. The loop continues from that agent. With reduced motion enabled, the network opens in manual mode. Choose Resume motion in Chapters to start the loop.
 
 ## Build and verify
 
